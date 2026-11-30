@@ -1,4 +1,5 @@
 import {
+  EAppType,
   findModuleDetailsByExport,
   findModuleExport,
   IconsModule,
@@ -29,6 +30,9 @@ const Tooltip = findModuleDetailsByExport((m) => {
 const getNavigator = findModuleExport((e) =>
   e?.toString?.()?.includes('"No global navigator context found!"'),
 );
+
+// Steam keys its app type strings by the EAppType value in hex, DLC's being _20
+const APPLICATION_LABEL = `#AppType_Singular_${EAppType.Application.toString(16)}`;
 
 /** One line of the tooltip's breakdown, left out when it's zero. */
 function SizeBreakdownLine({ label, bytes }: { label: string; bytes: number }) {
@@ -66,7 +70,7 @@ export function SizeOnDiskStat({ size }: { size: AppSize }) {
           : size.folderPath,
       )}
       <br />
-      <span style={{ textTransform: "capitalize" }}>{localize("#AppType_Singular_2")}</span>:{" "}
+      <span style={{ textTransform: "capitalize" }}>{localize(APPLICATION_LABEL)}</span>:{" "}
       {formatBytes(totalSize - dlcSize - workshopSize - shaderSize, 2)}
       <SizeBreakdownLine label="#ContentManagement_UsedByDLC" bytes={dlcSize} />
       <SizeBreakdownLine label="#ContentManagement_UsedByWorkshop" bytes={workshopSize} />

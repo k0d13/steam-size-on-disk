@@ -4,22 +4,18 @@ import { getSetting, setSetting } from "../settings";
 
 const KOFI_URL = "https://ko-fi.com/X8X554X28";
 
-// Steam's Field rows draw as padded cards, ragged in a panel this narrow, so the panel
-// lays itself out and keeps only Steam's buttons and toggles; colours are Steam's variables
+// Laid out by hand rather than with Field, whose rows each draw as their own padded card
+// and don't line up in a panel this narrow. Only the toggle and button come from Steam
 const PANEL_CSS = `
 .sod-panel {
   display: flex;
   flex-direction: column;
   gap: 20px;
   padding-bottom: 16px;
-  color: var(--gpSystemLighterGrey, #dcdedf);
+  color: #dcdedf;
   font-size: 13px;
   line-height: 1.4;
-  --sod-dim: color-mix(
-    in srgb,
-    var(--gpSystemLightGrey, #8b929a) 75%,
-    var(--gpSystemLighterGrey, #dcdedf)
-  );
+  --sod-dim: color-mix(in srgb, #8b929a 75%, #dcdedf);
 }
 
 .sod-dim {
@@ -82,7 +78,7 @@ const PANEL_CSS = `
 }
 
 .sod-kofi > .sod-kofi-button.gpfocus {
-  outline: 2px solid var(--gpColor-White, #fff);
+  outline: 2px solid #fff;
   outline-offset: 2px;
 }
 `;

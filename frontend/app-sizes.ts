@@ -1,4 +1,4 @@
-import { Router } from "millennium";
+import { Router, type AppInfo, type SteamInstallFolder } from "millennium";
 import { getAppFolder, isNonSteamApp, resolveAppFolder } from "./app-folders";
 import { getCachedFolderSize, resolveFolderSize } from "./folder-sizes";
 
@@ -15,22 +15,16 @@ export interface AppSize {
   folderLabel?: string;
 }
 
-/** Only the fields we read. Millennium only types the string sizes, not these numbers. */
-interface InstallFolder {
-  strFolderPath: string;
-  strDriveName: string;
-  strUserLabel: string;
-  vecApps: {
-    nAppID: number;
-    nUsedSize: number;
-    nDLCSize: number;
-    nWorkshopSize: number;
-    nShaderSize: number;
-  }[];
+/** Millennium only types the string sizes, but Steam sends them as numbers too, shaders' included. */
+interface InstalledApp extends AppInfo {
+  nUsedSize: number;
+  nDLCSize: number;
+  nWorkshopSize: number;
+  nShaderSize: number;
 }
 
-interface InstallFolderClient {
-  InstallFolder: { GetInstallFolders(): Promise<InstallFolder[]> };
+interface InstallFolder extends SteamInstallFolder {
+  vecApps: InstalledApp[];
 }
 
 // Kept on hand rather than fetched when a page opens, so that the stat renders
@@ -39,8 +33,7 @@ const steamAppSizes = new Map<number, AppSize>();
 
 /** Steam knows the size of its own apps, and which install folder they're in. */
 export async function refreshSteamAppSizes() {
-  const client = SteamClient as unknown as InstallFolderClient;
-  const installFolders = await client.InstallFolder.GetInstallFolders();
+  const installFolders = (await SteamClient.InstallFolder.GetInstallFolders()) as InstallFolder[];
 
   steamAppSizes.clear();
   for (const folder of installFolders)
