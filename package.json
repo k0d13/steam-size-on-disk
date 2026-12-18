@@ -2,7 +2,16 @@
   "name": "size-on-disk",
   "version": "1.4.0",
   "scripts": {
-    "prepare": "starlight lsp && oxfmt package.json .luarc.json tsconfig.json"
+    "prepare": "starlight lsp && oxfmt package.json .luarc.json tsconfig.json",
+    "dev": "starlight watch",
+    "build": "starlight pack --release -o .millennium",
+    "check": "pnpm run check:types && pnpm run check:lint && pnpm run check:format",
+    "check:types": "tsc -p . && lua-language-server --check backend --checklevel Warning --configpath .luarc.json --logpath .ignore/luals",
+    "check:lint": "oxlint && selene backend",
+    "check:format": "oxfmt --check && stylua --check backend",
+    "fix": "pnpm run fix:lint && pnpm run fix:format",
+    "fix:lint": "oxlint --fix",
+    "fix:format": "oxfmt && stylua backend"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",
