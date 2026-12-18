@@ -24,7 +24,7 @@ jobs:
         uses: $/.github/actions/toolchain
 
       - name: Build plugin
-        run: mise run build
+        run: pnpm run build
 
       # The release jobs consume this rather than rebuilding, so what ships is
       # the exact tree that passed the gate.
@@ -47,7 +47,7 @@ jobs:
         uses: $/.github/actions/toolchain
 
       - name: Type check the frontend and backend
-        run: mise run check:types
+        run: pnpm run check:types
 
   lint:
     name: Linting
@@ -60,7 +60,7 @@ jobs:
         uses: $/.github/actions/toolchain
 
       - name: Lint the frontend and backend
-        run: mise run check:lint
+        run: pnpm run check:lint
 
       - name: Check formatting
-        run: mise run check:format
+        run: pnpm run check:format

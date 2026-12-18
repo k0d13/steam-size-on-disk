@@ -15,11 +15,15 @@ end
 return {
   on_load = on_load,
   patches = {
+    -- Steam's UI is split into hashed `chunk~<hash>.js` files, so the hash can't be named
+    -- and `find` is what picks out the right one. Class names are minified too, so the
+    -- patches anchor on the shape of the code around them instead.
+
     -- Adds the size to the library stats bar, before achievements (the stat passed
     -- `onSeek`), which render late and would otherwise push it along
     {
-      file = [[sp\.js]],
-      find = [=[className:[\w$]+\(\)\.GameStatsSection,children:\[[^\]]*?\(0,[\w$]+\.jsx\)\([\w$]+,\{\.\.\.this\.props,onSeek:]=],
+      file = [[chunk~[0-9a-f]+\.js]],
+      find = [=[\{timeLeftMin:[\w$]+\}\),\(0,[\w$]+\.jsx\)\([\w$]+,\{\.\.\.this\.props,onSeek:this\.props\.onSeek\}\)]=],
       transforms = {
         {
           match = [[\(0,([\w$]+)\.jsx\)\(([\w$]+),\{\.\.\.this\.props,onSeek:]],
@@ -27,14 +31,16 @@ return {
         },
       },
     },
-    -- Adds an Installed Files page to non-Steam apps' properties, after Shortcut
+    -- Adds an Installed Files page to non-Steam apps' properties (the app type
+    -- 1073741824), before Compatibility, which follows Shortcut. Anchored on Compatibility
+    -- as another plugin may already have rewritten the Shortcut page's push.
     {
-      file = [[sp\.js]],
-      find = [=[[\w$]+\.push\(\{title:\(0,[\w$]+\.[\w$]+\)\("#AppProperties_ShortcutPage"\),route:[^,]+,link:[\w$]+\.[\w$]+\.AppProperties\.Shortcut\([\w$]+\),content:\(0,[\w$]+\.jsx\)\([\w$]+,\{appId:[\w$]+\.unAppID\}\)\}\)]=],
+      file = [[chunk~[0-9a-f]+\.js]],
+      find = [=[\.app_type===1073741824\?\([\w$]+\.push\([\s\S]{0,4000}?,[\w$]+\(\)&&[\w$]+\.push\(\{title:[\w$]+\(`#AppProperties_CompatibilityPage`\),route:[^,]+,link:[\w$]+\.AppProperties\.Compatibility\([\w$]+\)]=],
       transforms = {
         {
-          match = [=[(([\w$]+)\.push\(\{title:\(0,[\w$]+\.[\w$]+\)\("#AppProperties_ShortcutPage"\),route:[^,]+,link:[\w$]+\.[\w$]+\.AppProperties\.Shortcut\(([\w$]+)\),content:\(0,[\w$]+\.jsx\)\([\w$]+,\{appId:[\w$]+\.unAppID\}\)\}\))]=],
-          replace = [[\1,#{{self}}?.appProperties?.addInstalledFilesPage?.(\2,\3)]],
+          match = [=[(\.app_type===1073741824\?\([\w$]+\.push\([\s\S]{0,4000}?),(([\w$]+)\(\)&&([\w$]+)\.push\(\{title:[\w$]+\(`#AppProperties_CompatibilityPage`\),route:[^,]+,link:[\w$]+\.AppProperties\.Compatibility\(([\w$]+)\))]=],
+          replace = [[\1,#{{self}}?.appProperties?.addInstalledFilesPage?.(\4,\5),\2]],
         },
       },
     },

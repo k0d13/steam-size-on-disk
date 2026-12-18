@@ -40,7 +40,7 @@ sed -i "s/^version = \".*\"/version = \"${snapshot_version}\"/" millennium.toml
 
 # --- Build ------------------------------------------------------------------
 
-mise run build
+pnpm run build
 
 tag="v${snapshot_version}"
 asset="${name}-${snapshot_version}.star"
