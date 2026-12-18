@@ -5,13 +5,13 @@
     "prepare": "starlight lsp && oxfmt package.json .luarc.json tsconfig.json"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.1",
-    "@steambrew/starlight": "1.1.6",
-    "@types/react": "19.1.1",
-    "@types/react-dom": "19.1.1",
-    "oxfmt": "^0.65.0",
-    "oxlint": "^1.80.0",
-    "typescript": "^5.9.3"
+    "@changesets/cli": "^3.2.0",
+    "@steambrew/starlight": "1.1.7",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "typescript": "^7.1.2"
   },
-  "packageManager": "pnpm@10.32.1"
+  "packageManager": "pnpm@10.34.10"
 }

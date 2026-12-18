@@ -6,7 +6,7 @@ runs:
   steps:
     # Versions come from mise.toml, so CI and a dev machine run the same
     # binaries — Node and PNPM as well as stylua, selene and lua-language-server.
-    - uses: jdx/mise-action@v3
+    - uses: jdx/mise-action@v5
       with:
         cache: true
 
@@ -16,7 +16,7 @@ runs:
       shell: bash
 
     - name: Cache PNPM store
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ${{ steps.pnpm-store.outputs.path }}
         key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
