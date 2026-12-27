@@ -10,7 +10,7 @@ import { openAppFolder } from "../open-app-folder";
 import { getSetting } from "../settings";
 
 /** Whether a function's source has `text` as a string literal, as minifiers quote with `"`, `'` or a backtick. */
-const hasString = (source: string, text: string) => new RegExp(`["'\`]${text}["'\`]`).test(source);
+const hasString = (source: string, text: string) => new RegExp("[\"'`]" + text + "[\"'`]").test(source);
 
 // Older Steam builds inline the "Tera" prefix, newer ones move it into a helper
 export const formatBytes: (bytes: number, decimals: number) => string =
@@ -91,17 +91,22 @@ export function SizeOnDiskStat({ size }: { size: AppSize }) {
           if (getSetting("openFolderOnClick", false) && (await openAppFolder(size))) return;
           navigator?.AppProperties(appId, "localfiles");
         }}
-        className={`${playSectionClasses.GameStat} ${playSectionClasses.LastPlayed} Panel`}
+        className={`${playSectionClasses.GameStat} Panel`}
         style={{ cursor: "pointer" }}
       >
-        <div className={`${playSectionClasses.GameStatIcon} ${playSectionClasses.PlaytimeIcon}`}>
+        <div className={playSectionClasses.GameStatIcon}>
           {/* Borrows the cloud icon's colour, since the drive icon is filled with currentColor */}
-          <IconsModule.HardDrive className={playSectionClasses.CloudIconSVG} />
+          <IconsModule.HardDrive
+            width="24"
+            height="24"
+            className={playSectionClasses.CloudIconSVG}
+            style={{ color: "rgb(var(--white50))", fill: "currentColor", flexShrink: 0 }}
+          />
         </div>
         <div className={playSectionClasses.GameStatRight}>
           <div className={playSectionClasses.PlayBarLabel}>{label}</div>
           <div
-            className={`${playSectionClasses.PlayBarDetailLabel} ${playSectionClasses.LastPlayedInfo}`}
+            className={playSectionClasses.PlayBarDetailLabel}
           >
             {total}
           </div>
